@@ -1,0 +1,48 @@
+# Car Rental System - Apache Configuration
+
+# Protect sensitive files
+<FilesMatch "^(\\.env.*|database\\.sql|car_rental_system\\.sql|setup\\.php|composer\\.(json|lock)|package(-lock)?\\.json|yarn\\.lock|\\.htaccess|\\.DS_Store|Thumbs\\.db)$">
+    Require all denied
+</FilesMatch>
+
+# Enable URL rewriting
+RewriteEngine On
+
+# Block access to Git repository
+RewriteRule ^\.git/ - [F,L]
+
+# Block access to sensitive configuration directory
+RewriteRule ^config/ - [F,L]
+
+# Optional HTTPS redirection
+# Enable only when HTTPS is configured
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Custom error pages
+ErrorDocument 404 /index.php
+ErrorDocument 403 /index.php
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Browser caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+</IfModule>
+
+# Optional: Clean URLs
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteRule ^(.+)$ $1.php [L,QSA]
