@@ -1,0 +1,23 @@
+# Private database credentials
+/config/database.php
+
+# Environment files
+.env
+.env.*
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary and backup files
+*.bak
+*.tmp
+*.old
