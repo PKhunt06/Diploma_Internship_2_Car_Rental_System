@@ -1,0 +1,2 @@
+# Prevent direct access to configuration files
+Require all denied
